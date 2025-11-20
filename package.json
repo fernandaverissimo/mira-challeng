@@ -1,0 +1,11 @@
+{
+  "name": "mira-challeng",
+  "version": "1.0.0",
+  "description": "Mira é um agente desenvolvido no Azure AI Foundry, utilizando o modelo gpt-4o-mini (version:2024-07-18)  hospedado na região East US 2 (eastus2), com o objetivo de oferecer suporte técnico simples, rápido e automatizado para usuários que enfrentam problemas comuns de TI.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "miraagente.js",
+  "scripts": {
+    "test": "jest"
+  }}

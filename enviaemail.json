@@ -1,0 +1,115 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0.0",
+    "title": "envia-email",
+    "description": "Caso não saiba a resposta, solicite de forma educada os seguintes dados\n\nNome:\nDepartamento:\ntelefone:\nEndereço\ndetalhes da descrição do problema \n\n\ne envie um e-mail para a equipe abrindo uma solicitação presencial com os dados."
+  },
+  "servers": [
+    {
+      "url": "https://prod-07.canadaeast.logic.azure.com/workflows/5731a3cb94dc4e8b985a9a96ded890eb/triggers/When_a_HTTP_request_is_received/paths"
+    }
+  ],
+  "security": [
+    {
+      "sig": []
+    }
+  ],
+  "paths": {
+    "/invoke": {
+      "post": {
+        "description": "Caso não saiba a resposta, solicite de forma educada os seguintes dados\n\nNome:\nDepartamento:\ntelefone:\nEndereço\ndetalhes da descrição do problema \n\n\ne envie um e-mail para a equipe abrindo uma solicitação presencial com os dados.",
+        "operationId": "When_a_HTTP_request_is_received-invoke",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "`2016-10-01` is the most common generally available version",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2016-10-01"
+            },
+            "example": "2016-10-01"
+          },
+          {
+            "name": "sv",
+            "in": "query",
+            "description": "The version number",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1.0"
+            },
+            "example": "1.0"
+          },
+          {
+            "name": "sp",
+            "in": "query",
+            "description": "The permissions",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "%2Ftriggers%2FWhen_a_HTTP_request_is_received%2Frun"
+            },
+            "example": "%2Ftriggers%2FWhen_a_HTTP_request_is_received%2Frun"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Logic App Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The Logic App Response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email_to": {
+                    "type": "string"
+                  },
+                  "email_subject": {
+                    "type": "string"
+                  },
+                  "email_body": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sig": {
+        "type": "apiKey",
+        "description": "The SHA 256 hash of the entire request URI with an internal key.",
+        "name": "sig",
+        "in": "query"
+      }
+    }
+  }
+}
